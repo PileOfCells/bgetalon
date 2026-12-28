@@ -346,6 +346,7 @@
     // Mis en avant au repos : le moteur de la page, ou les deux réglages comparés.
     let rest = card.dataset.focus ? { e: card.dataset.focus, p: null } : null;
     let zoom = card.dataset.chart === "zoom";
+    const units = card.querySelector("[data-unit]");
     let pr = false;                                           // échelle : en points, ou en PR équivalent
     const toPr = (v) => D.pr.zero - v / D.pr.per;
     let points = [], svg = null, width = 0, pinned = null, active = null;
@@ -367,9 +368,10 @@
       const vs = all.flatMap((x) => (x.lo === null ? [x.v] : [x.lo, x.hi]));
       const range = Math.max(...vs) - Math.min(...vs);
       const step = range <= 4 ? 0.5 : range <= 8 ? 1 : 2;
-      const human = pr && !zoom ? (D.pr.zero - D.pr.human.pr) * D.pr.per : null;
+      // Le repère humain garde sa place dans les deux échelles : passer des points au PR ne bouge aucune marque.
+      const human = units && !zoom ? (D.pr.zero - D.pr.human.pr) * D.pr.per : null;
       const floor = Math.floor(Math.min(...vs) / step) * step - step / 2;
-      const ylo = human === null ? floor : Math.min(floor, human - step / 4);      // l'échelle ne s'étire que s'il le faut
+      const ylo = human === null ? floor : Math.min(floor, human - 0.6 * step);
       const yhi = Math.ceil(Math.max(...vs) / step) * step + step / 2;
       const X = (c) => L + ((lg(c) - lo) / (hi - lo)) * (W - L - R);
       const Y = (v) => TOP + ((yhi - v) / (yhi - ylo)) * (H - TOP - B);
@@ -409,7 +411,7 @@
         `<text class="axis-title" x="0" y="14">${esc(pr ? T.y_pr : T.y)}</text>`);
       if (!zoom) out.push(`<text class="zero-label" x="${W - R}" y="${f(Y(0) + 16)}" text-anchor="end">${esc(T.zero)}</text>`);
 
-      if (human !== null) {
+      if (pr && human !== null) {
         out.push(`<line class="human" x1="${L}" x2="${W - R}" y1="${f(Y(human))}" y2="${f(Y(human))}"/>`,
           `<text class="human-label" x="${W - R}" y="${f(Y(human) - 7)}" text-anchor="end"><tspan>${esc(D.pr.human.name)} ${num(D, D.pr.human.pr, 2)}</tspan>, ${esc(T.human)}</text>`);
       }
@@ -605,7 +607,6 @@
     const seg = card.querySelector("[data-zoom]");
     if (seg) segment(seg, (i) => { zoom = i === 1; pinned = null; render(); });
 
-    const units = card.querySelector("[data-unit]");
     if (units) segment(units, (i) => { pr = i === 1; render(); showUnit(pr); });
     const line = document.querySelector("[data-human]");       // la phrase sur le repère humain suit sa ligne
 
