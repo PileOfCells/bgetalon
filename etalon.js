@@ -330,6 +330,15 @@
     return best.cost[0] ? null : best;
   }
 
+  /** Le reste de la page suit l'échelle du graphe : la légende et la liste des plus forts selon le temps. */
+  function showUnit(pr) {
+    document.querySelectorAll("[data-unit-text]").forEach((p, i) => { p.hidden = (i === 1) !== pr; });
+    document.querySelectorAll("[data-lead] .v[data-pr]").forEach((v) => {
+      if (!v.dataset.points) v.dataset.points = v.textContent;
+      v.textContent = pr ? v.dataset.pr : v.dataset.points;
+    });
+  }
+
   function buildChart(card) {
     const plot = card.querySelector(".plot"), legend = card.querySelector("ul.legend");
     const uid = `c-${card.dataset.chart}`;
@@ -337,6 +346,8 @@
     // Mis en avant au repos : le moteur de la page, ou les deux réglages comparés.
     let rest = card.dataset.focus ? { e: card.dataset.focus, p: null } : null;
     let zoom = card.dataset.chart === "zoom";
+    let pr = false;                                           // échelle : en points, ou en PR équivalent
+    const toPr = (v) => D.pr.zero - v / D.pr.per;
     let points = [], svg = null, width = 0, pinned = null, active = null;
     plot.classList.remove("static");
 
@@ -356,7 +367,9 @@
       const vs = all.flatMap((x) => (x.lo === null ? [x.v] : [x.lo, x.hi]));
       const range = Math.max(...vs) - Math.min(...vs);
       const step = range <= 4 ? 0.5 : range <= 8 ? 1 : 2;
-      const ylo = Math.floor(Math.min(...vs) / step) * step - step / 2;
+      const human = pr && !zoom ? (D.pr.zero - D.pr.human.pr) * D.pr.per : null;
+      const floor = Math.floor(Math.min(...vs) / step) * step - step / 2;
+      const ylo = human === null ? floor : Math.min(floor, human - step / 4);      // l'échelle ne s'étire que s'il le faut
       const yhi = Math.ceil(Math.max(...vs) / step) * step + step / 2;
       const X = (c) => L + ((lg(c) - lo) / (hi - lo)) * (W - L - R);
       const Y = (v) => TOP + ((yhi - v) / (yhi - ylo)) * (H - TOP - B);
@@ -365,8 +378,18 @@
 
       for (let v = Math.ceil(ylo / step) * step; v <= yhi + 1e-9; v += step) {
         const zero = Math.abs(v) < 1e-9;
+        if (pr && !zero) continue;
+        if (pr) { out.push(`<line class="zero" x1="${L}" x2="${W - R}" y1="${f(Y(0))}" y2="${f(Y(0))}"/>`); continue; }
         out.push(`<line class="${zero ? "zero" : "grid"}" x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/>`,
           `<text class="tick" x="${L - 8}" y="${f(Y(v) + 4)}" text-anchor="end">${num(D, zero ? 0 : v, step < 1 ? 1 : 0, !zero)}</text>`);
+      }
+      if (pr) {                                               // mêmes marques, même place : seule la graduation change
+        const span = (yhi - ylo) / D.pr.per, by = span > 1.6 ? 0.5 : span > 0.8 ? 0.2 : 0.1;
+        for (let i = Math.max(0, Math.ceil(toPr(yhi) / by)); i * by <= toPr(ylo); i++) {
+          const y = Y((D.pr.zero - i * by) * D.pr.per);
+          out.push(`<line class="grid" x1="${L}" x2="${W - R}" y1="${f(y)}" y2="${f(y)}"/>`,
+            `<text class="tick" x="${L - 8}" y="${f(y + 4)}" text-anchor="end">${num(D, i * by, 1)}</text>`);
+        }
       }
       // L'axe des temps est une règle graduée, à l'échelle logarithmique.
       const every = (W - L - R) / (hi - lo) < 52 ? 2 : 1;
@@ -383,8 +406,13 @@
       }
       out.push(`<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`,
         `<text class="axis-title" x="${W - R}" y="${H - 5}" text-anchor="end">${esc(T.x_short)}</text>`,
-        `<text class="axis-title" x="0" y="14">${esc(T.y)}</text>`);
+        `<text class="axis-title" x="0" y="14">${esc(pr ? T.y_pr : T.y)}</text>`);
       if (!zoom) out.push(`<text class="zero-label" x="${W - R}" y="${f(Y(0) + 16)}" text-anchor="end">${esc(T.zero)}</text>`);
+
+      if (human !== null) {
+        out.push(`<line class="human" x1="${L}" x2="${W - R}" y1="${f(Y(human))}" y2="${f(Y(human))}"/>`,
+          `<text class="human-label" x="${W - R}" y="${f(Y(human) - 7)}" text-anchor="end"><tspan>${esc(D.pr.human.name)} ${num(D, D.pr.human.pr, 2)}</tspan>, ${esc(T.human)}</text>`);
+      }
 
       const front = frontier(M, visible()).filter((p) => pts.some((x) => x.p === p)).map(M.get);
       if (front.length) {
@@ -490,7 +518,8 @@
       const link = el("a", { href: e.url, tabindex: "-1" }, T.sheet);
       tip.className = `tip open fam-${e.family}${pinned && pinned.p ? " held" : ""}`;
       tip.replaceChildren(el("p", { class: "who" }, icon(e), q.x.label_long),
-        line("v", q.x.vt, T.unit), q.x.ct ? line("c", null, `${T.ci} ${q.x.ct}`) : "",
+        pr ? line("v", num(D, toPr(q.x.v), 2), T.unit_pr) : line("v", q.x.vt, T.unit),
+        !q.x.ct ? "" : line("c", null, `${T.ci} ${pr ? `[${num(D, toPr(q.x.hi), 2)}${D.sep}${num(D, toPr(q.x.lo), 2)}]` : q.x.ct}`),
         line("v", q.x.tt, T.per),
         line("c", null, T.rank.replace("{r}", rankText(q.rank)).replace("{n}", visible().length)),
         q.front ? line("c", null, T.on_front) : "",
@@ -576,7 +605,11 @@
     const seg = card.querySelector("[data-zoom]");
     if (seg) segment(seg, (i) => { zoom = i === 1; pinned = null; render(); });
 
-    function render() { draw(); buildLegend(); activate(pinned, true); }
+    const units = card.querySelector("[data-unit]");
+    if (units) segment(units, (i) => { pr = i === 1; render(); showUnit(pr); });
+    const line = document.querySelector("[data-human]");       // la phrase sur le repère humain suit sa ligne
+
+    function render() { draw(); buildLegend(); activate(pinned, true); if (units && line) line.hidden = zoom; }
     new ResizeObserver(() => { if (Math.round(plot.clientWidth) !== width) draw(); }).observe(plot);
     return {
       render, activate: (what) => { if (!pinned) activate(what); },

@@ -22,7 +22,7 @@
 <link rel="icon" href="images/icone-180.png" sizes="180x180" type="image/png">
 <link rel="apple-touch-icon" href="images/icone-180.png">
 <link rel="preload" href="polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=18191283">
 <script>try{var t=localStorage.getItem("etalon-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -50,6 +50,10 @@
 <p>Each player first meets the anchor, GNUbg 2-ply (World Class) (phase A). Players are then ordered, and each pair of neighbours plays its match (phase B).</p>
 <p>Phase C: the leading players are separated more finely. The matches of the ten best against the anchor continue until a half-width of 0.5 point per 100 games; among the first six, each pair of neighbours plays its match at the same precision. Open Sage 3.3, released on 21 December 2026, joined in the same way: each of its settings plays the anchor at this precision, and its counterpart in version 3.0 over at least 400 dice pairs. Two settings whose games are all identical share one strength.</p>
 <p>An additive model gives each player a strength such that the difference of strengths predicts the score; it is fitted on all matches by weighted least squares, and its χ² says whether differences add up. Intervals come from a bootstrap over dice pairs: within each match, pairs are resampled, then the model is refitted. The same draws give the interval of the difference between two players, hence the shared ranks and the significance of the frontier steps.</p>
+<h2 id="pr">Equivalent PR</h2>
+<p>PR is 500 times the average error per decision. Measuring it takes an engine as judge, and a judge favours the engines that think like it. Étalon does without: on average, the points one player gains on another are the difference between their errors. A player makes about 19 decisions that count per game, with a cube worth 1.7 on average, that is 31.6 decisions once each is weighted by the cube. One point of PR therefore costs 31.6 / 500 point per game, or 6.3 points per 100 games.</p>
+<p>This gives the differences between engines, not the zero: nobody knows perfect play. By convention, GNUbg 2-ply (World Class) is set at 0.6, about what two strong engines of different families find when they judge its games. The order of the engines does not depend on this choice. Equivalent PR is not exactly the PR that XG would show: PR counts an error the same whatever the cube, points do not.</p>
+<p>The human reference is the lowest PR in the <a href="https://www.bgmastersab.com/ratings">BMAB ratings</a> among players with more than 300 experience points: Dirk Schiemann, 2.52, read on 28 December 2026. It comes from tournament matches analysed by XG, not from our games: an order of magnitude, not a measurement by Étalon.</p>
 <h2>Computing cost</h2>
 <p>Mean CPU time per decision, measured separately on a fixed set of 2,000 decisions, one process pinned to one core of the reference AMD Ryzen 9 9950X, performance frequency governor, idle machine. Two successive measurements must agree within 5%; the published cost is their mean. For the fastest players, whose 2,000 decisions take less than 5 seconds, the measurement is repeated, each time in a fresh process, until 5 seconds of CPU time are measured, and the passes are averaged. The cost includes the round trip of the request to the engine, whose cost, measured separately, is in the timing data.</p>
 <p>Every engine is restricted to one computing thread, so that all are compared on the same footing: one core of one processor. An engine that can use several cores answers faster on a player's machine than the time shown here. The mean is taken over the decisions of real games: checker plays, decisions to double or not, and decisions to take or pass. A checker play usually costs more than the mean, and a few decisions take far longer than most, which is why the mean is well above the median.</p>
@@ -78,6 +82,6 @@
 <p><a href="changes.html">Results version 1.0, in preparation for 11 January 2027</a>. Étalon, the independent backgammon engine benchmark. Code under the MIT licence; data under CC BY 4.0.</p></div>
 <div><b>Results</b><ul><li><a href="rankings.html">Detailed ranking</a></li><li><a href="budgets.html">By thinking time</a></li><li><a href="matches.html">All matches</a></li><li><a href="data.html">Data</a></li></ul></div><div><b>Project</b><ul><li><a href="method.html">Method</a></li><li><a href="charter.html">Charter</a></li><li><a href="news.html">News</a></li><li><a href="changes.html">Versions and corrections</a></li><li><a href="glossary.html">Glossary</a></li></ul></div><div><b>Take part</b><ul><li><a href="engines/index.html#propose">Propose an engine</a></li><li><a href="data.html#cite">Cite Étalon</a></li><li><a href="legal.html">Legal notice</a></li></ul></div>
 </div><p class="src">Built from: campaign <code>20261216T005246Z-84e7a1</code> · analysis <code>bc54447103df</code> · timing <code>8807c88cef45</code> · load 1 <code>719c40e8a17c</code> · load 2 <code>204911f02234</code>.</p></div></footer>
-<script src="etalon.js" defer></script>
+<script src="etalon.js?v=a649e73d" defer></script>
 </body>
 </html>
