@@ -1,0 +1,169 @@
+{
+ "note": "Échelle en PR équivalent (analysis/pr_scale.py ; docs/PROTOCOLE.md, points 42 à 44). published : PR de money game jugés par XG et publiés par d'autres, avec nos points pour 100 parties contre l'ancre ; « version » : celle que XG a jugée, quand ce n'est pas la nôtre. anchor et points_per_pr : la droite, arrondie. other_judge : points par point de PR quand les rollouts d'Open Sage servent de juge. human : le PR le plus bas du classement BMAB parmi les joueurs à plus de 300 points d'expérience, à relever à la main.",
+ "anchor_player": "gnubg:2ply",
+ "anchor": 0.6,
+ "points_per_pr": 6.7,
+ "other_judge": {
+  "points_per_pr": 5.6,
+  "settings": 11,
+  "url": "https://www.bgsage.ai/botperformance/"
+ },
+ "analysis": "analyse-c11.json",
+ "sources": {
+  "grebe": {
+   "by": "Grebe",
+   "url": "https://backgammondb.com/grebe",
+   "judge": {
+    "en": "XG World Class",
+    "fr": "XG World Class"
+   },
+   "games": 1000,
+   "versions": {
+    "gnubg": "GNUbg 1.08.003",
+    "opensage": "Open Sage 2.0"
+   }
+  },
+  "sage": {
+   "by": "Open Sage",
+   "url": "https://github.com/markbgsage/bgsage/blob/64edba6d0bd2/XG_COMPARISON.md",
+   "judge": {
+    "en": "XG 3-ply, Roller++ and rollouts",
+    "fr": "XG 3 plis, Roller++ et rollouts"
+   },
+   "games": 500,
+   "versions": {
+    "opensage": {
+     "en": "Open Sage 2, same network as 2.2",
+     "fr": "Open Sage 2, même réseau que la 2.2"
+    }
+   }
+  },
+  "depreli": {
+   "by": "Michael Depreli (2012)",
+   "url": "https://extremegammon.com/studies.aspx",
+   "judge": {
+    "en": "XG 2 rollouts",
+    "fr": "rollouts d'XG 2"
+   },
+   "games": 500,
+   "versions": {
+    "gnubg": "GNUbg 1.00"
+   }
+  },
+  "puretd": {
+   "by": "PureTD",
+   "url": "https://github.com/alexstrehl/puretd",
+   "judge": {
+    "en": "XG Roller++",
+    "fr": "XG Roller++"
+   },
+   "games": 250,
+   "versions": {
+    "puretd": {
+     "en": "the same network",
+     "fr": "le même réseau"
+    }
+   }
+  }
+ },
+ "published": [
+  {
+   "source": "grebe",
+   "player": "gnubg:1ply",
+   "pr": 1.22,
+   "points": -4.84
+  },
+  {
+   "source": "grebe",
+   "player": "gnubg:2ply",
+   "pr": 0.51,
+   "points": 0.0
+  },
+  {
+   "source": "grebe",
+   "player": "gnubg:3ply",
+   "pr": 0.39,
+   "points": 0.48
+  },
+  {
+   "source": "grebe",
+   "player": "opensage:2ply",
+   "pr": 1.28,
+   "points": -4.55
+  },
+  {
+   "source": "grebe",
+   "player": "opensage:3ply",
+   "pr": 0.51,
+   "points": 0.53
+  },
+  {
+   "source": "sage",
+   "player": "opensage:1ply",
+   "pr": 2.19,
+   "points": -10.66
+  },
+  {
+   "source": "sage",
+   "player": "opensage:2ply",
+   "pr": 1.38,
+   "points": -4.55
+  },
+  {
+   "source": "sage",
+   "player": "opensage:3ply",
+   "pr": 0.5,
+   "points": 0.53
+  },
+  {
+   "source": "sage",
+   "player": "opensage:4ply",
+   "pr": 0.39,
+   "points": 1.24
+  },
+  {
+   "source": "sage",
+   "player": "opensage:1T",
+   "pr": 0.46,
+   "points": 1.37
+  },
+  {
+   "source": "sage",
+   "player": "opensage:2T",
+   "pr": 0.3,
+   "points": 2.34
+  },
+  {
+   "source": "sage",
+   "player": "opensage:3T",
+   "pr": 0.28,
+   "points": 2.54
+  },
+  {
+   "source": "depreli",
+   "player": "gnubg:2ply",
+   "pr": 0.58,
+   "points": 0.0
+  },
+  {
+   "source": "depreli",
+   "player": "gnubg:3ply",
+   "pr": 0.46,
+   "points": 0.48
+  },
+  {
+   "source": "puretd",
+   "player": "puretd:4L-0ply",
+   "pr": 0.7,
+   "points": -0.71
+  }
+ ],
+ "human": {
+  "name": "Dirk Schiemann",
+  "pr": 2.52,
+  "experience": 944,
+  "min_experience": 300,
+  "date": "2026-12-28",
+  "url": "https://www.bgmastersab.com/ratings"
+ }
+}

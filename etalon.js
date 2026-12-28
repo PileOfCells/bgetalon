@@ -53,7 +53,10 @@
   }
 
   function num(data, x, nd, sign) {
-    const s = ((sign && x >= 0 ? "+" : "") + x.toFixed(nd)).replace("-", "\u2212");
+    let s = x.toFixed(nd);
+    if (!Number(s)) s = s.replace("-", "");                   // « 0,0 », jamais « +0,0 » ni « −0,0 »
+    else if (sign && x > 0) s = `+${s}`;
+    s = s.replace("-", "\u2212");
     return data.lang === "fr" ? s.replace(".", ",") : s;
   }
 
@@ -115,7 +118,7 @@
   // service, avec la page et sa provenance. Rien n'est envoyé si le navigateur demande à ne pas être suivi.
   const counter = document.querySelector('meta[name="etalon-counter"]');
   if (counter && location.hostname.includes(".") && !navigator.webdriver && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
-    const visit = new URLSearchParams({ p: location.pathname, t: document.title, r: document.referrer, rnd: Math.random().toString(36).slice(2) });
+    const visit = new URLSearchParams({ p: new URL(document.querySelector('link[rel="canonical"]').href).pathname, t: document.title, r: document.referrer, rnd: Math.random().toString(36).slice(2) });
     new Image().src = `${counter.content}?${visit}`;
   }
 
@@ -179,6 +182,7 @@
 
   // Sur la page d'un moteur, ce moteur est toujours sur le graphe, même si sa version est ancienne.
   const held = (document.querySelector("[data-focus]") || { dataset: {} }).dataset.focus;
+  const lent = held && !shown.has(held);
   if (held) shown.add(held);
   // Page Comparer : les versions actuelles, et les deux réglages choisis, quelle que soit leur version.
   let extra = new Set();
@@ -265,7 +269,7 @@
   /** ``place`` : le menu employé. Il garde sa place à l'écran quand un tableau change de hauteur
    *  au-dessus de lui (la feuille de style coupe l'ancrage du navigateur, qui le ferait en double). */
   function changed(place) {
-    try { sessionStorage.setItem(KEY, JSON.stringify([...shown])); } catch (err) { /* rien */ }
+    try { sessionStorage.setItem(KEY, JSON.stringify([...shown].filter((e) => !(lent && e === held)))); } catch (err) { /* rien */ }
     const y = place.getBoundingClientRect().top;
     refresh();
     window.scrollBy(0, place.getBoundingClientRect().top - y);
@@ -315,6 +319,8 @@
     // reach : nombre de places essayées, des plus proches du point aux plus lointaines (avec un trait).
     const spots = [[-9, -9, 1], [9, 17, 0], [-9, 17, 1], [9, -9, 0], [-9, -23, 1], [9, -23, 0], [-9, 31, 1], [9, 31, 0],
       [-9, -41, 1], [9, -41, 0], [-9, 49, 1], [9, 49, 0]].slice(0, reach);
+    const mid = Math.max(bounds[0], Math.min(bounds[2] - w, x - w / 2)) - x;      // au-dessus du point, sans sortir du cadre
+    spots.push([mid, -14, 0]);
     let best = null;
     spots.forEach(([dx, dy, end], i) => {
       const x0 = x + dx - (end ? w : 0), ty = y + dy;
@@ -324,7 +330,7 @@
       const bad = out || overlap(box, placed) > 0 || others.some((o) => (o[0] !== x || o[1] !== y) && gap(box, o) < mine - 1);
       const cost = [bad ? 1 : 0, ...avoid.map((o) => Math.round(overlap(box, o))), i];
       if (!best || cost.some((c, k) => c < best.cost[k] && cost.slice(0, k).every((v, j) => v === best.cost[j]))) {
-        best = { box, cost, x: x0, y: ty, leader: i >= 8 };
+        best = { box, cost, x: x0, y: ty, leader: i >= 8 && dx !== mid };
       }
     });
     return best.cost[0] ? null : best;
@@ -385,12 +391,13 @@
         out.push(`<line class="${zero ? "zero" : "grid"}" x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/>`,
           `<text class="tick" x="${L - 8}" y="${f(Y(v) + 4)}" text-anchor="end">${num(D, zero ? 0 : v, step < 1 ? 1 : 0, !zero)}</text>`);
       }
+      const zeroLine = [L, Y(0) - 1, W - R, Y(0) + 1];        // aucune étiquette ne s'écrit dessus
       if (pr) {                                               // mêmes marques, même place : seule la graduation change
         const span = (yhi - ylo) / D.pr.per, by = span > 1.6 ? 0.5 : span > 0.8 ? 0.2 : 0.1;
         for (let i = Math.max(0, Math.ceil(toPr(yhi) / by)); i * by <= toPr(ylo); i++) {
           const y = Y((D.pr.zero - i * by) * D.pr.per);
-          out.push(`<line class="grid" x1="${L}" x2="${W - R}" y1="${f(y)}" y2="${f(y)}"/>`,
-            `<text class="tick" x="${L - 8}" y="${f(y + 4)}" text-anchor="end">${num(D, i * by, 1)}</text>`);
+          if (Math.abs(i * by - D.pr.zero) > 1e-9) out.push(`<line class="grid" x1="${L}" x2="${W - R}" y1="${f(y)}" y2="${f(y)}"/>`);
+          out.push(`<text class="tick" x="${L - 8}" y="${f(y + 4)}" text-anchor="end">${num(D, i * by, 1)}</text>`);
         }
       }
       // L'axe des temps est une règle graduée, à l'échelle logarithmique.
@@ -413,7 +420,7 @@
 
       if (pr && human !== null) {
         out.push(`<line class="human" x1="${L}" x2="${W - R}" y1="${f(Y(human))}" y2="${f(Y(human))}"/>`,
-          `<text class="human-label" x="${W - R}" y="${f(Y(human) - 7)}" text-anchor="end"><tspan>${esc(D.pr.human.name)} ${num(D, D.pr.human.pr, 2)}</tspan>, ${esc(T.human)}</text>`);
+          `<text class="human-label" x="${W - R}" y="${f(Y(human) - 7)}" text-anchor="end"><tspan>${esc(D.pr.human.name)} ${num(D, D.pr.human.pr, 1)}</tspan>, ${esc(T.human)}</text>`);
       }
 
       const front = frontier(M, visible()).filter((p) => pts.some((x) => x.p === p)).map(M.get);
@@ -445,7 +452,7 @@
       const rk = ranks(M, visible());
       pts.forEach((x, i) => {
         const e = M.engine(x.e), [a, b] = xy.get(x.p);
-        out.push(`<g class="pt fam-${e.family}${e.older ? " old" : ""}" data-p="${esc(x.p)}" data-e="${esc(x.e)}" role="img" tabindex="${i ? -1 : 0}" aria-label="${esc(x.tip)}">`,
+        out.push(`<g class="pt fam-${e.family}${e.older ? " old" : ""}" data-p="${esc(x.p)}" data-e="${esc(x.e)}" role="img" tabindex="${i ? -1 : 0}" aria-label="${esc(pr ? `${x.label_long}${D.lang === "fr" ? "\u202f:" : ":"} ${num(D, toPr(x.v), 1)} ${T.unit_pr}, ${x.tt} ${T.per}` : x.tip)}">`,
           x.lo !== null && x.hi > x.lo ? `<line class="whisker" x1="${f(a)}" x2="${f(a)}" y1="${f(Y(x.lo))}" y2="${f(Y(x.hi))}"/>` : "",
           `<circle class="halo" cx="${f(a)}" cy="${f(b)}" r="11"/>`, mark(e.shape, a, b, "mark", narrow ? 1.1 : 1.35), "</g>");
       });
@@ -454,7 +461,7 @@
       const placed = [];
       for (const x of front) {                                // étiquettes au repos : la frontière
         const [a, b] = xy.get(x.p);
-        const p = placeLabel(a, b, textWidth(x.label), bounds, placed, [...xy.values()], [around(pts), whisk(pts)], narrow ? 4 : zoom ? 12 : 8);
+        const p = placeLabel(a, b, textWidth(x.label), bounds, placed, [...xy.values()], [[...around(pts), zeroLine], whisk(pts)], narrow ? 4 : zoom ? 12 : 8);
         if (!p) continue;
         placed.push(p.box);
         if (p.leader) out.push(`<line class="leader" x1="${f(a)}" y1="${f(b + (p.y < b ? -6 : 6))}" x2="${f(a)}" y2="${f(p.y < b ? p.y + 3 : p.y - 12)}"/>`);
@@ -464,7 +471,7 @@
         const done = [];
         for (const x of list) {
           const [a, b] = xy.get(x.p);
-          const p = placeLabel(a, b, textWidth(x.s, 600), bounds, done, list.map((z) => xy.get(z.p)), [around(list), whisk(list)], 8);
+          const p = placeLabel(a, b, textWidth(x.s, 600), bounds, done, list.map((z) => xy.get(z.p)), [[...around(list), zeroLine], whisk(list)], 8);
           if (!p) continue;
           done.push(p.box);
           out.push(text(p, x.s, "own", ` data-e="${esc(e.id)}"`));
@@ -520,8 +527,8 @@
       const link = el("a", { href: e.url, tabindex: "-1" }, T.sheet);
       tip.className = `tip open fam-${e.family}${pinned && pinned.p ? " held" : ""}`;
       tip.replaceChildren(el("p", { class: "who" }, icon(e), q.x.label_long),
-        pr ? line("v", num(D, toPr(q.x.v), 2), T.unit_pr) : line("v", q.x.vt, T.unit),
-        !q.x.ct ? "" : line("c", null, `${T.ci} ${pr ? `[${num(D, toPr(q.x.hi), 2)}${D.sep}${num(D, toPr(q.x.lo), 2)}]` : q.x.ct}`),
+        pr ? line("v", num(D, toPr(q.x.v), 1), T.unit_pr) : line("v", q.x.vt, T.unit),
+        !q.x.ct ? "" : line("c", null, `${T.ci} ${pr ? `[${num(D, toPr(q.x.hi), 1)}${D.sep}${num(D, toPr(q.x.lo), 1)}]` : q.x.ct}`),
         line("v", q.x.tt, T.per),
         line("c", null, T.rank.replace("{r}", rankText(q.rank)).replace("{n}", visible().length)),
         q.front ? line("c", null, T.on_front) : "",
@@ -529,6 +536,11 @@
       // Parmi huit places autour du point et, à défaut, deux en bas du graphe, celle qui cache le moins les réglages mis en avant
       // et la ligne qui les relie (suivie par petits pas).
       const w = tip.offsetWidth, h = tip.offsetHeight, [x, y] = q.at, H = svg.clientHeight;
+      if (width < 560) {                                      // téléphone : sous le graphe, où la bulle ne cache aucun point
+        tip.style.left = `${Math.round(Math.max(0, Math.min(x - w / 2, width - w)))}px`;
+        tip.style.top = `${H - 4}px`;
+        return;
+      }
       const mates = points.filter((r) => r.x.e === q.x.e).map((r) => r.at);
       const own = mates.map(([a, b]) => [a - 9, b - 9, a + 9, b + 9]);
       mates.slice(1).forEach(([a, b], i) => {
@@ -627,6 +639,7 @@
     let now = start;
     const show = () => {
       selects.forEach((s, i) => {
+        s.disabled = false;
         s.value = now[i];
         const old = s.parentNode.querySelector(".ico");
         if (old) old.replaceWith(icon(M.engine(M.get(now[i]).e)));

@@ -69,6 +69,7 @@
     row("score", both.map((p) => M.get(p).vt));
     row("rank", y.rank);
     row("time", x.time.map((s, i) => [s, el("small", {}, y.faster[i])]));
+    q("untimed").hidden = both.every((p) => M.get(p).c);
     row("direct", [y.direct]);
     row("replies", [y.replies]);
     y.character[0].forEach((_, i) => row(`c${i}`, y.character.map((c) => c[i])));
@@ -92,6 +93,7 @@
       el("div", { class: "roll" }, el("h3", {}, `${r[0]}-${r[1]}`), figure(a, r, one), figure(b, r, two))) : [el("p", {}, y.openings ? t.noopening : t.unknown)]));
 
     const hash = E.pairHash(both);
+    document.querySelectorAll(".side a").forEach((x) => { x.href = x.href.split("#")[0] + hash; });
     try { history.replaceState(null, "", hash); } catch (err) { /* page ouverte dans un cadre qui le refuse */ }
     copied = fill(t.text, { a: M.get(a).label, b: M.get(b).label, gap: x.gap, ci: x.ci, verdict: x.verdict, ta: x.time[0], tb: x.time[1],
       url: document.querySelector('link[rel="canonical"]').href + hash });
