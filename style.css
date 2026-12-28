@@ -34,7 +34,8 @@ a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
 img { max-width: 100%; }
 button, select, input { font: inherit; color: inherit; }
-.soft, .muted { color: var(--soft); } .nw { white-space: nowrap; } [hidden] { display: none !important; }
+.soft, .muted { color: var(--soft); } .nw { white-space: nowrap; } .no { color: var(--soft); }
+@media (max-width: 640px) { table.engines :is(th, td):nth-child(2) { display: none; } table.engines :is(th, td) { padding-right: 9px; } table.engines :is(th, td.key) { white-space: normal; } } [hidden] { display: none !important; }
 
 /* en-tête */
 .top { position: sticky; top: 0; z-index: 20; background: var(--paper); }
