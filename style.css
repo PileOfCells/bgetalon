@@ -5,19 +5,19 @@
 :root { color-scheme: light;
   --paper: #ffffff; --panel: #f4f4f2; --ink: #111111; --soft: #5b5b58; --line: #111111; --hair: #dededb; --faint: #ececea;
   --band: #111111; --band-ink: #ffffff; --band-soft: #b1b1ad; --band-hair: #3a3a38;
-  --gnubg: #111111; --opensage: #f47230; --grebe: #00b894; --gammonnet: #257de0; --bgblitz: #a3246f;
+  --gnubg: #111111; --opensage: #f47230; --grebe: #00b894; --gammonnet: #257de0; --bgblitz: #a3246f; --puretd: #661fad;
   --shadow: 0 10px 34px rgba(0,0,0,.16); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
   --paper: #121212; --panel: #1d1d1c; --ink: #f3f3f0; --soft: #a5a5a1; --line: #f3f3f0; --hair: #373735; --faint: #262625;
   --band: #1f1f1e; --band-ink: #ffffff; --band-soft: #b1b1ad; --band-hair: #40403d;
-  --gnubg: #f3f3f0; --opensage: #e76624; --grebe: #00a888; --gammonnet: #338ced; --bgblitz: #b12083;
+  --gnubg: #f3f3f0; --opensage: #e76624; --grebe: #00a888; --gammonnet: #338ced; --bgblitz: #b12083; --puretd: #7f26d9;
   --shadow: 0 10px 34px rgba(0,0,0,.6); } }
 :root[data-theme="dark"] { color-scheme: dark;
   --paper: #121212; --panel: #1d1d1c; --ink: #f3f3f0; --soft: #a5a5a1; --line: #f3f3f0; --hair: #373735; --faint: #262625;
   --band: #1f1f1e; --band-ink: #ffffff; --band-soft: #b1b1ad; --band-hair: #40403d;
-  --gnubg: #f3f3f0; --opensage: #e76624; --grebe: #00a888; --gammonnet: #338ced; --bgblitz: #b12083;
+  --gnubg: #f3f3f0; --opensage: #e76624; --grebe: #00a888; --gammonnet: #338ced; --bgblitz: #b12083; --puretd: #7f26d9;
   --shadow: 0 10px 34px rgba(0,0,0,.6); }
-.fam-gnubg { --c: var(--gnubg); } .fam-opensage { --c: var(--opensage); } .fam-grebe { --c: var(--grebe); } .fam-gammonnet { --c: var(--gammonnet); } .fam-bgblitz { --c: var(--bgblitz); }
+.fam-gnubg { --c: var(--gnubg); } .fam-opensage { --c: var(--opensage); } .fam-grebe { --c: var(--grebe); } .fam-gammonnet { --c: var(--gammonnet); } .fam-bgblitz { --c: var(--bgblitz); } .fam-puretd { --c: var(--puretd); }
 
 * { box-sizing: border-box; min-width: 0; }
 html { overflow-anchor: none; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }

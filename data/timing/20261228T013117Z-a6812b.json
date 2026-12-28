@@ -1,13 +1,14 @@
 {
- "plan_id": "20261225T074110Z-95b26d",
+ "plan_id": "20261228T013117Z-a6812b",
  "mode": "composé",
- "label": "25 décembre : bilan du 23 (b72a99) plus le 4 plis et le 3T d'Open Sage 3.3 (89815f) ; témoins à moins de 0,6 % de leur valeur publiée, qui ne la remplacent pas",
- "created_utc": "2026-12-25T07:41:10.851051+00:00",
+ "label": "28 décembre : bilan du 25 (95b26d) plus PureTD, passages répétés jusqu'à 5 s ; les témoins ne remplacent pas leur valeur publiée",
+ "created_utc": "2026-12-28T01:31:17.321547+00:00",
  "composed_from": [
   "20261220T084437Z-cc7bfa",
   "20261221T162319Z-83a3f0",
   "20261223T022252Z-a01f66",
-  "20261225T012638Z-89815f"
+  "20261225T012638Z-89815f",
+  "20261228T012741Z-8ee1a8"
  ],
  "table": {
   "gammonnet:instant": {
@@ -1102,6 +1103,146 @@
    "timing_ids": [
     "20261220T203207Z-ec154c",
     "20261220T210710Z-1a5d40"
+   ]
+  },
+  "puretd:4L-0ply": {
+   "means_ms": [
+    0.030002488783950617,
+    0.03001991139759036
+   ],
+   "medians_ms": [
+    0.01997870987654321,
+    0.02000174698795181
+   ],
+   "null_ms": [
+    0.004329,
+    0.004368
+   ],
+   "mean_gap": 0.0005805370524020075,
+   "median_gap": 0.0011524186172599468,
+   "concordant": true,
+   "cost_ms": 0.03001120009077049,
+   "source_plan": "20261228T012741Z-8ee1a8",
+   "median_ms": 0.01999022843224751,
+   "sampling_se_ms": 0.0006074063141788287,
+   "max_ms": 0.37813040740740744,
+   "by_kind_ms": {
+    "checker_play": 0.0421382324657747,
+    "cube_offer": 0.015607432312275557,
+    "cube_take": 0.015481447447911304
+   },
+   "passes": [
+    81,
+    83
+   ],
+   "timing_ids": [
+    "20261228T012741Z-cd381d",
+    "20261228T012833Z-5fff4c"
+   ]
+  },
+  "puretd:4L-1ply": {
+   "means_ms": [
+    1.967957298,
+    1.96642873575
+   ],
+   "medians_ms": [
+    0.90704775,
+    0.91044375
+   ],
+   "null_ms": [
+    0.0044885,
+    0.004448
+   ],
+   "mean_gap": 0.0007770270821864114,
+   "median_gap": 0.0037370188526328232,
+   "concordant": true,
+   "cost_ms": 1.967193016875,
+   "source_plan": "20261228T012741Z-8ee1a8",
+   "median_ms": 0.90874575,
+   "sampling_se_ms": 0.08914618422180307,
+   "max_ms": 62.0451195,
+   "by_kind_ms": {
+    "checker_play": 2.7493406936003684,
+    "cube_offer": 1.0449841457142857,
+    "cube_take": 0.8779721282051283
+   },
+   "passes": [
+    2,
+    2
+   ],
+   "timing_ids": [
+    "20261228T012800Z-2be07e",
+    "20261228T012852Z-d0029f"
+   ]
+  },
+  "puretd:5L-0ply": {
+   "means_ms": [
+    0.048684397490196075,
+    0.0487437406
+   ],
+   "medians_ms": [
+    0.028686313725490197,
+    0.02868948
+   ],
+   "null_ms": [
+    0.004399,
+    0.004378
+   ],
+   "mean_gap": 0.0012181924229936157,
+   "median_gap": 0.00011036969788867587,
+   "concordant": true,
+   "cost_ms": 0.048714069045098035,
+   "source_plan": "20261228T012741Z-8ee1a8",
+   "median_ms": 0.0286878968627451,
+   "sampling_se_ms": 0.001116957032763328,
+   "max_ms": 0.72088788,
+   "by_kind_ms": {
+    "checker_play": 0.06993807132380024,
+    "cube_offer": 0.023516822355854346,
+    "cube_take": 0.02303007874811463
+   },
+   "passes": [
+    51,
+    50
+   ],
+   "timing_ids": [
+    "20261228T012809Z-b56215",
+    "20261228T012901Z-2cfcfa"
+   ]
+  },
+  "puretd:5L-1ply": {
+   "means_ms": [
+    4.0486456219999996,
+    4.0520171505
+   ],
+   "medians_ms": [
+    1.8567975,
+    1.857847
+   ],
+   "null_ms": [
+    0.004449,
+    0.004448
+   ],
+   "mean_gap": 0.0008324080620776551,
+   "median_gap": 0.0005650608019151902,
+   "concordant": true,
+   "cost_ms": 4.05033138625,
+   "source_plan": "20261228T012741Z-8ee1a8",
+   "median_ms": 1.8573222500000002,
+   "sampling_se_ms": 0.18652059348617364,
+   "max_ms": 132.620337,
+   "by_kind_ms": {
+    "checker_play": 5.626692662983425,
+    "cube_offer": 2.193241057142857,
+    "cube_take": 1.8202209102564102
+   },
+   "passes": [
+    1,
+    1
+   ],
+   "timing_ids": [
+    "20261228T012824Z-1a6bb7",
+    "20261228T012915Z-ede083"
    ]
   }
  }
