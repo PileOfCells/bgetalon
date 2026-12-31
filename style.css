@@ -5,19 +5,19 @@
 :root { color-scheme: light;
   --paper: #ffffff; --panel: #f4f4f2; --ink: #111111; --soft: #5b5b58; --line: #111111; --hair: #dededb; --faint: #ececea;
   --band: #111111; --band-ink: #ffffff; --band-soft: #b1b1ad; --band-hair: #3a3a38;
-  --gnubg: #111111; --opensage: #ea6420; --puretd: #005d3d; --grebe: #008b72; --gammonnet: #4a9e3a; --bgblitz: #a3246f; --focus: #257de0;
+  --gnubg: #111111; --opensage: #ea6420; --puretd: #005d3d; --grebe: #008b72; --gammonnet: #4a9e3a; --bgblitz: #a3246f; --chouetd: #2b5fd9; --focus: #257de0;
   --shadow: 0 10px 34px rgba(0,0,0,.16); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
   --paper: #121212; --panel: #1d1d1c; --ink: #f3f3f0; --soft: #a5a5a1; --line: #f3f3f0; --hair: #373735; --faint: #262625;
   --band: #1f1f1e; --band-ink: #ffffff; --band-soft: #b1b1ad; --band-hair: #40403d;
-  --gnubg: #f3f3f0; --opensage: #e76624; --puretd: #0f825e; --grebe: #20b79b; --gammonnet: #7ded9f; --bgblitz: #c83c98; --focus: #338ced;
+  --gnubg: #f3f3f0; --opensage: #e76624; --puretd: #0f825e; --grebe: #20b79b; --gammonnet: #7ded9f; --bgblitz: #c83c98; --chouetd: #4d86ff; --focus: #338ced;
   --shadow: 0 10px 34px rgba(0,0,0,.6); } }
 :root[data-theme="dark"] { color-scheme: dark;
   --paper: #121212; --panel: #1d1d1c; --ink: #f3f3f0; --soft: #a5a5a1; --line: #f3f3f0; --hair: #373735; --faint: #262625;
   --band: #1f1f1e; --band-ink: #ffffff; --band-soft: #b1b1ad; --band-hair: #40403d;
-  --gnubg: #f3f3f0; --opensage: #e76624; --puretd: #0f825e; --grebe: #20b79b; --gammonnet: #7ded9f; --bgblitz: #c83c98; --focus: #338ced;
+  --gnubg: #f3f3f0; --opensage: #e76624; --puretd: #0f825e; --grebe: #20b79b; --gammonnet: #7ded9f; --bgblitz: #c83c98; --chouetd: #4d86ff; --focus: #338ced;
   --shadow: 0 10px 34px rgba(0,0,0,.6); }
-.fam-gnubg { --c: var(--gnubg); } .fam-opensage { --c: var(--opensage); } .fam-grebe { --c: var(--grebe); } .fam-gammonnet { --c: var(--gammonnet); } .fam-bgblitz { --c: var(--bgblitz); } .fam-puretd { --c: var(--puretd); }
+.fam-gnubg { --c: var(--gnubg); } .fam-opensage { --c: var(--opensage); } .fam-grebe { --c: var(--grebe); } .fam-gammonnet { --c: var(--gammonnet); } .fam-bgblitz { --c: var(--bgblitz); } .fam-puretd { --c: var(--puretd); } .fam-chouetd { --c: var(--chouetd); }
 
 * { box-sizing: border-box; min-width: 0; }
 html { overflow-anchor: none; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
@@ -125,14 +125,18 @@ table.lb .barcol { width: 44%; padding-right: 22px; } table.lb .sc { font-weight
 .tools[data-tools="table"] .picker .panel { right: auto; left: 0; }
 .picker fieldset { border: 0; margin: 0 0 8px; padding: 0; } .picker legend { padding: 2px 6px; color: var(--soft); font-size: 13px; }
 .picker label { display: flex; align-items: center; gap: 9px; padding: 7px 6px; border-radius: 6px; cursor: pointer; font-weight: 520; } .picker label:hover { background: var(--panel); }
-.picker input { width: 17px; height: 17px; margin: 0; accent-color: var(--ink); } .picker .reset { width: 100%; padding: 9px 6px 3px; border: 0; border-top: 1px solid var(--hair); background: none; text-align: left; font-weight: 600; cursor: pointer; }
-.picker .reset:disabled { opacity: .45; cursor: default; }
+.picker input { width: 17px; height: 17px; margin: 0; accent-color: var(--ink); } .picker .reset, .picker .preset { width: 100%; padding: 9px 6px 3px; border: 0; border-top: 1px solid var(--hair); background: none; text-align: left; font-weight: 600; cursor: pointer; }
+.picker .preset { padding-bottom: 9px; } .picker .reset:disabled, .picker .preset:disabled { opacity: .45; cursor: default; }
 
 /* graphe */
 .figure { position: relative; } .figbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 6px; }
 .figbar .right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 ul.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0; padding: 0; font-size: 14.5px; font-weight: 580; }
 ul.legend li, ul.legend button { display: inline-flex; align-items: center; gap: 7px; } ul.legend > li { min-height: 34px; } ul.legend li:not(:has(button)) { padding: 0 9px; } .cols section > .figure > .figbar > ul.legend { margin-left: -9px; }
+ul.legend:has(li.grp) { gap: 0 18px; } ul.legend > li.grp { flex-wrap: wrap; gap: 0 4px; padding: 0; }
+ul.legend li.grp > span { padding-left: 9px; color: var(--soft); font-size: 12.5px; font-weight: 620; letter-spacing: .03em; text-transform: uppercase; }
+ul.legend li.grp > ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0; padding: 0; } ul.legend li.grp li { min-height: 34px; }
+.picker label small { margin-left: auto; padding-left: 14px; color: var(--soft); font-size: 12.5px; font-weight: 400; white-space: nowrap; }
 ul.legend button { border: 0; background: none; padding: 5px 9px; border-radius: 6px; font-weight: inherit; cursor: pointer; } ul.legend button:hover { background: var(--panel); }
 ul.legend button[aria-pressed="true"] { background: var(--ink); color: var(--paper); } ul.legend button[aria-pressed="true"] .fam-gnubg { --c: var(--paper); } ul.legend button.off { opacity: .35; }
 .plot { position: relative; } .plot.static { overflow-x: auto; } .plot.static svg { min-width: 640px; }
@@ -237,7 +241,7 @@ footer { border-top: 4px solid var(--line); padding: 28px 0 44px; font-size: 14.
   table.engines :is(th, td) { padding-right: 6px; font-size: 12.5px; } table.engines a.eng { font-size: 15px; } table.evo :is(th, td) { padding-right: 8px; } :is(table.lb, table.engines, table.evo) :is(th, td):last-child { padding-right: 0; } }
 @media (max-height: 480px) { .top { position: static; } html { scroll-padding-top: 12px; } }
 ul.legend button.off { opacity: 1; color: var(--soft); } ul.legend button.off .ico { opacity: .35; }
-.band { --opensage: #e76624; --puretd: #0f825e; --grebe: #20b79b; --gammonnet: #7ded9f; --bgblitz: #c83c98; }
+.band { --opensage: #e76624; --puretd: #0f825e; --grebe: #20b79b; --gammonnet: #7ded9f; --bgblitz: #c83c98; --chouetd: #4d86ff; }
 @media print { .scroll { overflow: visible; } table { font-size: 10.5px; } th, td { padding-right: 7px; } }
 
 /* la place des commandes, avant que le script ne les montre : le texte ne saute pas */

@@ -22,7 +22,7 @@
 <link rel="icon" href="../images/icone-180.png" sizes="180x180" type="image/png">
 <link rel="apple-touch-icon" href="../images/icone-180.png">
 <link rel="preload" href="../polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=8574863a">
+<link rel="stylesheet" href="../style.css?v=ef62e360">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("etalon-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <div class="prose">
 <h1>Données</h1>
 <p class="lede">Tout ce qui est affiché ici se reconstruit à l’identique à partir des fichiers ci-dessous et du code d’Étalon. Ce code sera rendu public avec la prépublication de l’article qui décrit la méthode (<a href="../fr/charter.html">charte</a>).</p>
-<ul><li><a href="../data/analysis.json">analysis.json</a> : l’analyse complète de la campagne (confrontations, modèle de force, bootstrap, écarts entre réglages).</li><li><a href="../data/matches.csv">matches.csv</a> : une ligne par confrontation, en points par partie.</li><li><a href="../data/play.json">play.json</a> : ce que jouent les moteurs : ouvertures, réponses et habitudes au cube.</li><li><a href="../data/pr.json">pr.json</a> : les PR publiés et l’échelle en PR équivalent.</li><li><a href="../data/players.csv">players.csv</a> : force, intervalle et temps par décision de chaque réglage, en points par partie.</li><li><a href="../data/timing/20261228T013117Z-a6812b.json">20261228T013117Z-a6812b.json</a> : chronométrage au repos, la référence.</li><li><a href="../data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a> : chronométrage sous charge, en complément.</li><li><a href="../data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a> : chronométrage sous charge, en complément.</li></ul>
+<ul><li><a href="../data/analysis.json">analysis.json</a> : l’analyse complète de la campagne (confrontations, modèle de force, bootstrap, écarts entre réglages).</li><li><a href="../data/matches.csv">matches.csv</a> : une ligne par confrontation, en points par partie.</li><li><a href="../data/play.json">play.json</a> : ce que jouent les moteurs : ouvertures, réponses et habitudes au cube.</li><li><a href="../data/pr.json">pr.json</a> : les PR publiés et l’échelle en PR équivalent.</li><li><a href="../data/players.csv">players.csv</a> : force, intervalle et temps par décision de chaque réglage, en points par partie.</li><li><a href="../data/timing/20261231T192243Z-634ffe.json">20261231T192243Z-634ffe.json</a> : chronométrage au repos, la référence.</li><li><a href="../data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a> : chronométrage sous charge, en complément.</li><li><a href="../data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a> : chronométrage sous charge, en complément.</li><li><a href="../data/timing/20261228T013117Z-a6812b.json">20261228T013117Z-a6812b.json</a> : chronométrage de moteurs sous une autre forme (navigateur, AVX-512), donné sur leur page.</li><li><a href="../data/timing/20261231T190212Z-bd6f3c.json">20261231T190212Z-bd6f3c.json</a> : chronométrage de moteurs sous une autre forme (navigateur, AVX-512), donné sur leur page.</li></ul>
 <p><a href="../data/README.md">README.md</a>, en anglais, explique chaque colonne.</p>
 <p>Les parties et la chance de chaque lancer seront publiées avec le code.</p>
 <h2>Licence</h2>
@@ -54,7 +54,7 @@
 <pre><code>python -m analysis.campaign &lt;campaign&gt; --timing &lt;timing at rest&gt; --json analysis.json
 python site/build.py --analysis analysis.json --timing &lt;timing at rest&gt; \
     [--timing-load &lt;timing under load&gt; ...] --out site/_site</code></pre>
-<p class="soft">Cette version du site est construite à partir de : campagne <code>20261216T005246Z-84e7a1</code>, analyse <code>81f667674ef0</code>, chronométrage <code>8807c88cef45</code>, chronométrage sous charge 1 <code>719c40e8a17c</code>, chronométrage sous charge 2 <code>204911f02234</code>.</p>
+<p class="soft">Cette version du site est construite à partir de : campagne <code>20261216T005246Z-84e7a1</code>, analyse <code>72b98013b54e</code>, chronométrage <code>32d336271954</code>, chronométrage sous charge 1 <code>719c40e8a17c</code>, chronométrage sous charge 2 <code>204911f02234</code>, chronométrage d’autres formes 1 <code>8807c88cef45</code>, chronométrage d’autres formes 2 <code>e7914529f2f1</code>.</p>
 
 </div>
 </main>
@@ -63,6 +63,6 @@ python site/build.py --analysis analysis.json --timing &lt;timing at rest&gt; \
 <p><a href="../fr/changes.html">Résultats version 1.0, en préparation pour le 11 janvier 2027</a>. Étalon, banc d’essai indépendant des moteurs de backgammon. Code sous licences MIT et GPL, données sous licence CC BY 4.0.</p></div>
 <div><b>Résultats</b><ul><li><a href="../fr/rankings.html">Classement détaillé</a></li><li><a href="../fr/budgets.html">Par temps de réflexion</a></li><li><a href="../fr/matches.html">Toutes les confrontations</a></li><li><a href="../fr/data.html">Données</a></li></ul></div><div><b>Projet</b><ul><li><a href="../fr/method.html">Méthode</a></li><li><a href="../fr/charter.html">Charte</a></li><li><a href="../fr/news.html">Nouvelles</a></li><li><a href="../fr/changes.html">Versions et corrections</a></li><li><a href="../fr/glossary.html">Glossaire</a></li></ul></div><div><b>Participer</b><ul><li><a href="../fr/engines/index.html#propose">Proposer un moteur</a></li><li><a href="../fr/data.html#cite">Citer Étalon</a></li><li><a href="../fr/legal.html">Mentions légales</a></li></ul></div>
 </div></div></footer>
-<script src="../etalon.js?v=ff5e568e" defer></script>
+<script src="../etalon.js?v=f48db184" defer></script>
 </body>
 </html>

@@ -212,6 +212,7 @@
       case "triangle": return poly([[0, -6], [5.6, 4.2], [-5.6, 4.2]]);
       case "triangle-down": return poly([[0, 6], [5.6, -4.2], [-5.6, -4.2]]);
       case "plus": return poly([[-2.2, -6], [2.2, -6], [2.2, -2.2], [6, -2.2], [6, 2.2], [2.2, 2.2], [2.2, 6], [-2.2, 6], [-2.2, 2.2], [-6, 2.2], [-6, -2.2], [-2.2, -2.2]]);
+      case "hexagon": return poly([0, 1, 2, 3, 4, 5].map((i) => [5.6 * Math.cos((Math.PI * i) / 3), 5.6 * Math.sin((Math.PI * i) / 3)]));
       case "pentagon": return poly([0, 1, 2, 3, 4].map((i) => [5.8 * Math.sin((2 * Math.PI * i) / 5), -5.8 * Math.cos((2 * Math.PI * i) / 5)]));
       default: return `<circle class="${cls}" cx="${f(x)}" cy="${f(y)}" r="${f(4.5 * k)}"/>`;
     }
@@ -240,17 +241,20 @@
           changed(place);
         });
         boxes.set(e.id, box);
-        f.append(el("label", {}, box, icon(e), el("span", {}, e.name)));
+        f.append(el("label", {}, box, icon(e), el("span", {}, e.name), e.where ? el("small", {}, e.where) : null));
       }
       return f;
     };
     const reset = el("button", { type: "button", class: "reset" }, T.reset);
     reset.addEventListener("click", () => { shown = new Set(held ? [...defaults, held] : defaults); changed(place); });
+    const ready = defaults.filter((e) => M.engine(e).kind === "app");
+    const apps = ready.length && ready.length < defaults.length ? el("button", { type: "button", class: "preset" }, T.apps) : null;
+    if (apps) apps.addEventListener("click", () => { shown = new Set(held ? [...ready, held] : ready); changed(place); });
     const box = el("details", { class: "picker" },
       el("summary", {}, el("span", {}, T.versions), count),
       el("div", { class: "panel" },
         group(T.current, D.engines.filter((e) => !e.older)),
-        group(T.older, D.engines.filter((e) => e.older)), reset));
+        group(T.older, D.engines.filter((e) => e.older)), apps, reset));
     box.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape" && box.open) { box.open = false; box.querySelector("summary").focus(); }
     });
@@ -263,6 +267,7 @@
         b.disabled = e === held || (shown.size === 1 && shown.has(e));      // il en reste toujours une
       }
       reset.disabled = [...shown].every((e) => e === held || defaults.includes(e)) && defaults.every((e) => shown.has(e));
+      if (apps) apps.disabled = [...shown].every((e) => e === held || ready.includes(e)) && ready.every((e) => shown.has(e));
     });
   }
 
@@ -603,7 +608,9 @@
     });
 
     function buildLegend() {
-      const items = D.engines.filter((e) => points.some((q) => q.x.e === e.id)).map((e) => {
+      const here = D.engines.filter((e) => points.some((q) => q.x.e === e.id));
+      const kinds = D.kinds.filter(([k]) => here.some((e) => e.kind === k));
+      const item = (e) => {
         const b = el("button", { type: "button", "data-e": e.id, "aria-pressed": "false" }, icon(e), e.name);
         b.addEventListener("pointerenter", (ev) => { if (ev.pointerType !== "touch" && !pinned) activate({ e: e.id, p: null }); });
         b.addEventListener("pointerleave", () => { if (!pinned) activate(null); });
@@ -611,7 +618,10 @@
         b.addEventListener("blur", () => { if (!pinned) activate(null); });
         b.addEventListener("click", () => pin(pinned && pinned.e === e.id && !pinned.p ? null : { e: e.id, p: null }));
         return el("li", {}, b);
-      });
+      };
+      const items = kinds.length > 1
+        ? kinds.map(([k, name]) => el("li", { class: "grp" }, el("span", {}, name), el("ul", {}, ...here.filter((e) => e.kind === k).map(item))))
+        : here.map(item);
       const key = legend.querySelector(".key-frontier");
       legend.replaceChildren(...items, ...(key ? [key] : []));
     }

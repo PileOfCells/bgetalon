@@ -1,0 +1,91 @@
+{
+  "plan_id": "20261231T190212Z-bd6f3c",
+  "label": "Grebe 1.1 sous sa forme pour navigateur (WebAssembly)",
+  "min_cpu_s": 5.0,
+  "cpus": [
+    0
+  ],
+  "driver_cpus": [
+    8
+  ],
+  "players": [
+    "grebe11:quick",
+    "grebe11:smart"
+  ],
+  "rounds": 2,
+  "calibration": {},
+  "runs": {
+    "grebe11:quick": {
+      "1": {
+        "timing_id": "20261231T190212Z-ceeace",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261231T191025Z-2b0c83",
+        "cpu": 0
+      }
+    },
+    "grebe11:smart": {
+      "1": {
+        "timing_id": "20261231T190338Z-d32f4d",
+        "cpu": 0
+      },
+      "2": {
+        "timing_id": "20261231T191151Z-1c19fc",
+        "cpu": 0
+      }
+    }
+  },
+  "started_utc": "2026-12-31T19:02:12.589434+00:00",
+  "git": {
+    "commit": "336698c473fc3b828c3eb475a5f357181fd980b5",
+    "dirty": false
+  },
+  "table": {
+    "grebe11:quick": {
+      "means_ms": [
+        35.656197877,
+        36.03674645
+      ],
+      "medians_ms": [
+        24.669894,
+        24.3145895
+      ],
+      "null_ms": [
+        0.0119625,
+        0.0119175
+      ],
+      "mean_gap": 0.01061606763600833,
+      "median_gap": 0.01450681826623727,
+      "concordant": true,
+      "cost_ms": 35.846472163499996,
+      "environment": {
+        "ETALON_GREBE11_BUILD": "wasm"
+      }
+    },
+    "grebe11:smart": {
+      "means_ms": [
+        188.35343911950002,
+        188.31525917300002
+      ],
+      "medians_ms": [
+        76.3250895,
+        76.339744
+      ],
+      "null_ms": [
+        0.0117425,
+        0.011702
+      ],
+      "mean_gap": 0.00020272428621270847,
+      "median_gap": 0.00019198265460384234,
+      "concordant": true,
+      "cost_ms": 188.33434914625002,
+      "environment": {
+        "ETALON_GREBE11_BUILD": "wasm"
+      }
+    }
+  },
+  "calibration_table": {},
+  "errors": [],
+  "finished_utc": "2026-12-31T19:18:39.560240+00:00"
+}

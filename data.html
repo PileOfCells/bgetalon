@@ -22,7 +22,7 @@
 <link rel="icon" href="images/icone-180.png" sizes="180x180" type="image/png">
 <link rel="apple-touch-icon" href="images/icone-180.png">
 <link rel="preload" href="polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8574863a">
+<link rel="stylesheet" href="style.css?v=ef62e360">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("etalon-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <div class="prose">
 <h1>Data</h1>
 <p class="lede">Everything shown here can be rebuilt identically from the files below and Étalon’s code. That code will be made public with the preprint of the article describing the method (<a href="charter.html">charter</a>).</p>
-<ul><li><a href="data/analysis.json">analysis.json</a>: the full analysis of the campaign (matches, strength model, bootstrap, differences between settings).</li><li><a href="data/matches.csv">matches.csv</a>: one row per match, in points per game.</li><li><a href="data/play.json">play.json</a>: what the engines play: openings, replies and habits with the cube.</li><li><a href="data/pr.json">pr.json</a>: the published PRs and the scale in equivalent PR.</li><li><a href="data/players.csv">players.csv</a>: strength, interval and time per decision of each setting, in points per game.</li><li><a href="data/timing/20261228T013117Z-a6812b.json">20261228T013117Z-a6812b.json</a>: timing on an idle machine, the reference.</li><li><a href="data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a>: timing under load, for information.</li><li><a href="data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a>: timing under load, for information.</li></ul>
+<ul><li><a href="data/analysis.json">analysis.json</a>: the full analysis of the campaign (matches, strength model, bootstrap, differences between settings).</li><li><a href="data/matches.csv">matches.csv</a>: one row per match, in points per game.</li><li><a href="data/play.json">play.json</a>: what the engines play: openings, replies and habits with the cube.</li><li><a href="data/pr.json">pr.json</a>: the published PRs and the scale in equivalent PR.</li><li><a href="data/players.csv">players.csv</a>: strength, interval and time per decision of each setting, in points per game.</li><li><a href="data/timing/20261231T192243Z-634ffe.json">20261231T192243Z-634ffe.json</a>: timing on an idle machine, the reference.</li><li><a href="data/timing/20261216T192759Z-fbfcb9.json">20261216T192759Z-fbfcb9.json</a>: timing under load, for information.</li><li><a href="data/timing/20261218T074856Z-bb95f2.json">20261218T074856Z-bb95f2.json</a>: timing under load, for information.</li><li><a href="data/timing/20261228T013117Z-a6812b.json">20261228T013117Z-a6812b.json</a>: timing of engines in another form (browser, AVX-512), shown on their pages.</li><li><a href="data/timing/20261231T190212Z-bd6f3c.json">20261231T190212Z-bd6f3c.json</a>: timing of engines in another form (browser, AVX-512), shown on their pages.</li></ul>
 <p><a href="data/README.md">README.md</a> explains every column.</p>
 <p>The game records and the luck of every roll will be published with the code.</p>
 <h2>Licence</h2>
@@ -54,7 +54,7 @@
 <pre><code>python -m analysis.campaign &lt;campaign&gt; --timing &lt;timing at rest&gt; --json analysis.json
 python site/build.py --analysis analysis.json --timing &lt;timing at rest&gt; \
     [--timing-load &lt;timing under load&gt; ...] --out site/_site</code></pre>
-<p class="soft">This version of the site was built from: campaign <code>20261216T005246Z-84e7a1</code>, analysis <code>81f667674ef0</code>, timing <code>8807c88cef45</code>, timing under load 1 <code>719c40e8a17c</code>, timing under load 2 <code>204911f02234</code>.</p>
+<p class="soft">This version of the site was built from: campaign <code>20261216T005246Z-84e7a1</code>, analysis <code>72b98013b54e</code>, timing <code>32d336271954</code>, timing under load 1 <code>719c40e8a17c</code>, timing under load 2 <code>204911f02234</code>, timing of other forms 1 <code>8807c88cef45</code>, timing of other forms 2 <code>e7914529f2f1</code>.</p>
 
 </div>
 </main>
@@ -63,6 +63,6 @@ python site/build.py --analysis analysis.json --timing &lt;timing at rest&gt; \
 <p><a href="changes.html">Results version 1.0, in preparation for 11 January 2027</a>. Étalon, the independent backgammon engine benchmark. Code under the MIT and GPL licences, data under CC BY 4.0.</p></div>
 <div><b>Results</b><ul><li><a href="rankings.html">Detailed ranking</a></li><li><a href="budgets.html">By thinking time</a></li><li><a href="matches.html">All matches</a></li><li><a href="data.html">Data</a></li></ul></div><div><b>Project</b><ul><li><a href="method.html">Method</a></li><li><a href="charter.html">Charter</a></li><li><a href="news.html">News</a></li><li><a href="changes.html">Versions and corrections</a></li><li><a href="glossary.html">Glossary</a></li></ul></div><div><b>Take part</b><ul><li><a href="engines/index.html#propose">Propose an engine</a></li><li><a href="data.html#cite">Cite Étalon</a></li><li><a href="legal.html">Legal notice</a></li></ul></div>
 </div></div></footer>
-<script src="etalon.js?v=ff5e568e" defer></script>
+<script src="etalon.js?v=f48db184" defer></script>
 </body>
 </html>
